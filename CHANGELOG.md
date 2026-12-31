@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [717abc5] - 2026-12-31 12:09:08 IST
+
+- **Progression**: `73e7138` --> `7436d0c` --> `717abc5`
+- **Old Commit Hash**: `73e7138` (changelog commit: `7436d0c`)
+- **New Commit Hash**: `717abc5`
+- **Timestamp (IST)**: `2026-12-31 12:09:08 IST`
+- **Commit Message**: `feat(notifications): add daily reminders to practice intro and learn a new topic`
+
+### Progression Summary
+Added flutter_local_notifications and timezone packages in pubspec.yaml plus POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED permissions in AndroidManifest.xml.
+Created DailyReminderService in lib/service/daily_reminder_service.dart to schedule daily reminders for practicing an introduction and learning a new topic (persisted in SharedPreferences).
+Created DailyReminderCard in lib/widgets/daily_reminder_card.dart with an enable/disable switch and time picker, and added it to ProfileScreen and DailyTipsScreen.
+Initialized DailyReminderService in main.dart and added a widget test; flutter analyze passed and all 16 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (3,883 bytes, updated 2026-12-30 22:38:41) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [73e7138] - 2026-12-31 12:06:28 IST
 
 - **Progression**: `a01e832` --> `665dad7` --> `73e7138`
