@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/introva_item.dart';
 import '../service/introva_service.dart';
 import '../widgets/introva_card.dart';
+import 'interview_guide_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
   const ExploreScreen({super.key});
@@ -17,6 +18,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
   String _selectedCategory = 'All';
 
   void _showItemDetails(IntrovaItem item) {
+    if (item.id == 'interview_intro') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const InterviewGuideScreen(),
+        ),
+      );
+      return;
+    }
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 

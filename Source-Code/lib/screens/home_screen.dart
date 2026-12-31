@@ -4,6 +4,7 @@ import '../models/introva_item.dart';
 import '../service/introva_service.dart';
 import '../widgets/introva_card.dart';
 import '../widgets/section_header.dart';
+import 'interview_guide_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -47,6 +48,14 @@ class _HomeScreenState extends State<HomeScreen> {
       _service.search(_query, category: _selectedCategory);
 
   void _showItemDetails(IntrovaItem item) {
+    if (item.id == 'interview_intro') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const InterviewGuideScreen(),
+        ),
+      );
+      return;
+    }
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 

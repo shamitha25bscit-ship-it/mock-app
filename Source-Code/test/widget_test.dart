@@ -92,9 +92,16 @@ void main() {
     await tester.pump();
     expect(find.text('Interview Introduction'), findsOneWidget);
 
-    // Tap result to open sample script bottom sheet
+    // Tap result to open the full Interview Introduction Guide page
     await tester.tap(find.text('Interview Introduction'));
     await tester.pumpAndSettle();
-    expect(find.text('Got it'), findsOneWidget);
+    expect(find.text('Interview Introduction Guide'), findsOneWidget);
+    expect(find.text('The 3-Step Formula'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Simple Examples'), 200);
+    expect(find.text('Simple Examples'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Useful Confidence Tips'), 200);
+    expect(find.text('Useful Confidence Tips'), findsOneWidget);
   });
 }
