@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [73e7138] - 2026-12-31 12:06:28 IST
+
+- **Progression**: `a01e832` --> `665dad7` --> `73e7138`
+- **Old Commit Hash**: `a01e832` (changelog commit: `665dad7`)
+- **New Commit Hash**: `73e7138`
+- **Timestamp (IST)**: `2026-12-31 12:06:28 IST`
+- **Commit Message**: `feat(auth): integrate Firebase Authentication for register, login, password reset, and logout`
+
+### Progression Summary
+Added firebase_auth package in pubspec.yaml and created AuthService in lib/service/auth_service.dart with friendly Firebase error mapping.
+Implemented registration (with display name update), email/password login, password reset email, and sign out with offline-first fallback when Firebase is not yet configured.
+Wired AuthService into LoginScreen, RegisterScreen, and ProfileScreen (adding a Log Out button that returns to LoginScreen).
+Added an AuthService unit test in widget_test.dart; flutter analyze passed and all 15 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (3,714 bytes, updated 2026-12-30 22:35:28) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [a01e832] - 2026-12-31 12:03:45 IST
 
 - **Progression**: `1a34837` --> `5689bcb` --> `a01e832`
