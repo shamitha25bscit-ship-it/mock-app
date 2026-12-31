@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,7 +8,55 @@ import 'package:introva/app.dart';
 import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/introva_service.dart';
+import 'package:introva/service/voice_recorder_service.dart';
 import 'package:introva/widgets/introva_logo.dart';
+import 'package:introva/widgets/voice_recorder_card.dart';
+
+class _FakeVoiceRecorderService implements VoiceRecorderService {
+  _FakeVoiceRecorderService();
+
+  final _completeController = StreamController<void>.broadcast();
+  final _positionController = StreamController<Duration>.broadcast();
+  final _durationController = StreamController<Duration>.broadcast();
+
+  bool started = false;
+  bool played = false;
+
+  @override
+  Stream<void> get onPlayerComplete => _completeController.stream;
+
+  @override
+  Stream<Duration> get onPositionChanged => _positionController.stream;
+
+  @override
+  Stream<Duration> get onDurationChanged => _durationController.stream;
+
+  @override
+  Future<bool> hasPermission() async => true;
+
+  @override
+  Future<void> startRecording() async {
+    started = true;
+  }
+
+  @override
+  Future<String?> stopRecording() async => 'fake_intro_recording.m4a';
+
+  @override
+  Future<void> play(String path) async {
+    played = true;
+  }
+
+  @override
+  Future<void> stopPlayback() async {}
+
+  @override
+  Future<void> dispose() async {
+    await _completeController.close();
+    await _positionController.close();
+    await _durationController.close();
+  }
+}
 
 void main() {
   test('IntrovaService includes all requested categories', () {
@@ -171,5 +221,36 @@ void main() {
       find.text('Hi, I am Shamitha. I build clean Flutter apps with confidence.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('VoiceRecorderCard can record and play back audio',
+      (tester) async {
+    final fakeService = _FakeVoiceRecorderService();
+    addTearDown(fakeService.dispose);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: VoiceRecorderCard(service: fakeService),
+        ),
+      ),
+    );
+
+    expect(find.text('Voice Practice Recorder'), findsOneWidget);
+    expect(find.text('Record'), findsOneWidget);
+    expect(find.text('Listen'), findsOneWidget);
+
+    await tester.tap(find.text('Record'));
+    await tester.pump();
+    expect(fakeService.started, isTrue);
+    expect(find.text('Stop'), findsOneWidget);
+
+    await tester.tap(find.text('Stop'));
+    await tester.pumpAndSettle();
+    expect(find.text('Listen'), findsOneWidget);
+
+    await tester.tap(find.text('Listen'));
+    await tester.pump();
+    expect(fakeService.played, isTrue);
   });
 }

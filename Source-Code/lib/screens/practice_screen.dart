@@ -3,12 +3,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/self_intro_draft.dart';
 import '../service/self_intro_storage.dart';
+import '../service/voice_recorder_service.dart';
 import '../widgets/section_header.dart';
+import '../widgets/voice_recorder_card.dart';
 
 class PracticeScreen extends StatefulWidget {
-  const PracticeScreen({super.key, this.storage = const SelfIntroStorage()});
+  const PracticeScreen({
+    super.key,
+    this.storage = const SelfIntroStorage(),
+    this.recorderService,
+  });
 
   final SelfIntroStorage storage;
+  final VoiceRecorderService? recorderService;
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -332,6 +339,8 @@ class _PracticeScreenState extends State<PracticeScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 20),
+          VoiceRecorderCard(service: widget.recorderService),
           const SizedBox(height: 26),
           SectionHeader(
             title: 'Saved Intros',
