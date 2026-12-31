@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b5eb55f] - 2026-12-31 11:27:13 IST
+
+- **Progression**: `61d477f` --> `ffb2fe4` --> `b5eb55f`
+- **Old Commit Hash**: `61d477f` (changelog commit: `ffb2fe4`)
+- **New Commit Hash**: `b5eb55f`
+- **Timestamp (IST)**: `2026-12-31 11:27:13 IST`
+- **Commit Message**: `feat(topics): add topics guide screen with simple meaning, explanation, sample intro, and practical examples`
+
+### Progression Summary
+Created TopicsGuideScreen in lib/screens/topics_guide_screen.dart covering 8 key communication topics (Self Introduction, Elevator Pitch, Body Language, Eye Contact, Voice Tone & Pacing, Active Listening, Storytelling (STAR), and Small Talk).
+Each card displays a Simple Meaning, Why It Matters explanation, Sample Intro, Practical Example, and one-tap Copy button.
+Linked Group Discussion & Debate Topics cards in HomeScreen and ExploreScreen to open TopicsGuideScreen.
+Added a TopicsGuideScreen widget test in widget_test.dart; flutter analyze found no issues and all 3 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (5,166 bytes, updated 2026-12-30 21:56:41) is the active newest session log.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [61d477f] - 2026-12-31 11:25:38 IST
 
 - **Progression**: `b15871c` --> `54454cd` --> `61d477f`
