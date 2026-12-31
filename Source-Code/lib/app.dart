@@ -7,9 +7,7 @@ import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
 class IntrovaApp extends StatefulWidget {
-  const IntrovaApp({super.key, this.showSplash = true});
-
-  final bool showSplash;
+  const IntrovaApp({super.key});
 
   @override
   State<IntrovaApp> createState() => _IntrovaAppState();
@@ -17,19 +15,8 @@ class IntrovaApp extends StatefulWidget {
 
 class _IntrovaAppState extends State<IntrovaApp> {
   final ThemeMode _themeMode = ThemeMode.system;
-  late bool _showSplash;
+  bool _showSplash = true;
   int _selectedIndex = 0;
-
-  @override
-  void initState() {
-    super.initState();
-    _showSplash = widget.showSplash;
-  }
-
-  void _completeSplash() {
-    if (!mounted || !_showSplash) return;
-    setState(() => _showSplash = false);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +26,8 @@ class _IntrovaAppState extends State<IntrovaApp> {
       const ProfileScreen(),
     ];
 
-    final mainShell = Scaffold(
-      key: const ValueKey('main-shell'),
+    final shell = Scaffold(
+      key: const ValueKey('introva_shell'),
       body: IndexedStack(index: _selectedIndex, children: destinations),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
@@ -73,15 +60,15 @@ class _IntrovaAppState extends State<IntrovaApp> {
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 450),
+        duration: const Duration(milliseconds: 500),
         switchInCurve: Curves.easeOut,
         switchOutCurve: Curves.easeIn,
         child: _showSplash
             ? SplashScreen(
-                key: const ValueKey('splash-screen'),
-                onFinished: _completeSplash,
+                key: const ValueKey('introva_splash'),
+                onFinished: () => setState(() => _showSplash = false),
               )
-            : mainShell,
+            : shell,
       ),
     );
   }

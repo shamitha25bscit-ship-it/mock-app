@@ -1,32 +1,24 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'package:introva/app.dart';
+import 'package:introva/widgets/introva_logo.dart';
 
 void main() {
-  testWidgets('Splash screen displays logo, name, tagline, and loading bar', (
-    tester,
-  ) async {
+  testWidgets('Splash screen shows logo, name, tagline, and transitions to shell',
+      (tester) async {
     await tester.pumpWidget(const IntrovaApp());
 
-    expect(find.byIcon(Icons.auto_awesome_rounded), findsOneWidget);
+    // Splash screen content is visible on startup
+    expect(find.byType(IntrovaLogo), findsOneWidget);
     expect(find.text('Introva'), findsOneWidget);
     expect(find.text('Introduce your confidence'), findsOneWidget);
-    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.text('Loading...'), findsOneWidget);
 
-    await tester.pump(const Duration(milliseconds: 2300));
+    // Wait for splash timer and transition animation to complete
+    await tester.pump(const Duration(milliseconds: 2500));
     await tester.pumpAndSettle();
 
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
-  });
-
-  testWidgets('App shell renders navigation when splash is skipped', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const IntrovaApp(showSplash: false));
-    expect(find.text('Introva'), findsAtLeastNWidgets(1));
+    // Main app shell navigation is visible
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
