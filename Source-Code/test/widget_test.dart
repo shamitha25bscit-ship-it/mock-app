@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:introva/app.dart';
+import 'package:introva/screens/daily_tips_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/introva_service.dart';
@@ -122,7 +123,7 @@ void main() {
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.byIcon(Icons.person_rounded), findsOneWidget);
     expect(find.byType(TextField), findsOneWidget);
-    expect(find.text('Quick Access'), findsOneWidget);
+    expect(find.text('Daily Tips & Speaking Guidance'), findsOneWidget);
 
     // Search for "students" finds student introductions
     await tester.enterText(find.byType(TextField), 'students');
@@ -252,5 +253,19 @@ void main() {
     await tester.tap(find.text('Listen'));
     await tester.pump();
     expect(fakeService.played, isTrue);
+  });
+
+  testWidgets('DailyTipsScreen shows tip of the day, checklist, and guidance',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: DailyTipsScreen()),
+    );
+
+    expect(find.text('Daily Tips & Guidance'), findsOneWidget);
+    expect(find.text('TIP OF THE DAY'), findsOneWidget);
+    expect(find.text('Today’s 2-Minute Checklist'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Professional Speaking Guidance'), 250);
+    expect(find.text('Professional Speaking Guidance'), findsOneWidget);
   });
 }

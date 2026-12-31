@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/introva_item.dart';
 import '../service/introva_service.dart';
 import '../widgets/introva_card.dart';
+import 'daily_tips_screen.dart';
 import 'interview_guide_screen.dart';
 import 'topics_guide_screen.dart';
 
@@ -31,6 +32,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => const TopicsGuideScreen(),
+        ),
+      );
+      return;
+    }
+    if (item.id == 'daily_confidence_tips') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const DailyTipsScreen(),
         ),
       );
       return;

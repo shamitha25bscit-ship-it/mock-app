@@ -4,6 +4,7 @@ import '../models/introva_item.dart';
 import '../service/introva_service.dart';
 import '../widgets/introva_card.dart';
 import '../widgets/section_header.dart';
+import 'daily_tips_screen.dart';
 import 'interview_guide_screen.dart';
 import 'topics_guide_screen.dart';
 
@@ -61,6 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => const TopicsGuideScreen(),
+        ),
+      );
+      return;
+    }
+    if (item.id == 'daily_confidence_tips') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const DailyTipsScreen(),
         ),
       );
       return;
@@ -314,6 +323,64 @@ class _HomeScreenState extends State<HomeScreen> {
                     label: const Text('Explore now'),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              color: colors.secondaryContainer.withValues(alpha: 0.65),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const DailyTipsScreen(),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: colors.secondary,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          Icons.lightbulb_rounded,
+                          color: colors.onSecondary,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Daily Tips & Speaking Guidance',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: colors.onSecondaryContainer,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              DailyTipsScreen.tipOfTheDay().title,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSecondaryContainer,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: colors.onSecondaryContainer,
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 24),
