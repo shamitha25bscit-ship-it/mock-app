@@ -9,6 +9,7 @@ import '../widgets/section_header.dart';
 import 'progress_dashboard_screen.dart';
 import 'quiz_screen.dart';
 import 'saved_screen.dart';
+import 'settings_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({
@@ -68,7 +69,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final colors = theme.colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(
+        title: const Text('Profile'),
+        actions: [
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => _openAndRefresh(
+              SettingsScreen(onLogout: widget.onLogout),
+            ),
+          ),
+        ],
+      ),
       body: ListenableBuilder(
         listenable: _bookmarks,
         builder: (context, _) {

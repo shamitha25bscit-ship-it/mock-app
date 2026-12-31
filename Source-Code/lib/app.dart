@@ -8,6 +8,7 @@ import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/splash_screen.dart';
 import 'service/firestore_service.dart';
+import 'service/theme_controller.dart';
 import 'theme/app_theme.dart';
 
 enum _AppStage { splash, login, register, home }
@@ -20,11 +21,17 @@ class IntrovaApp extends StatefulWidget {
 }
 
 class _IntrovaAppState extends State<IntrovaApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+  final ThemeController _themeController = ThemeController.instance;
   _AppStage _stage = _AppStage.splash;
   int _selectedIndex = 0;
   String _userName = 'Introva Learner';
   String _userEmail = 'learner@introva.app';
+
+  @override
+  void initState() {
+    super.initState();
+    _themeController.ensureLoaded();
+  }
 
   String _nameFromEmail(String email) {
     final local = email.split('@').first.trim();
@@ -124,17 +131,20 @@ class _IntrovaAppState extends State<IntrovaApp> {
       _AppStage.home => shell,
     };
 
-    return MaterialApp(
-      title: 'Introva',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: _themeMode,
-      home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
-        switchInCurve: Curves.easeOut,
-        switchOutCurve: Curves.easeIn,
-        child: currentScreen,
+    return ListenableBuilder(
+      listenable: _themeController,
+      builder: (context, _) => MaterialApp(
+        title: 'Introva',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: _themeController.themeMode,
+        home: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 500),
+          switchInCurve: Curves.easeOut,
+          switchOutCurve: Curves.easeIn,
+          child: currentScreen,
+        ),
       ),
     );
   }

@@ -12,6 +12,7 @@ import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/profile_screen.dart';
 import 'package:introva/screens/progress_dashboard_screen.dart';
 import 'package:introva/screens/quiz_screen.dart';
+import 'package:introva/screens/settings_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/auth_service.dart';
 import 'package:introva/service/bookmark_service.dart';
@@ -19,6 +20,7 @@ import 'package:introva/service/daily_reminder_service.dart';
 import 'package:introva/service/firestore_service.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/service/quiz_service.dart';
+import 'package:introva/service/theme_controller.dart';
 import 'package:introva/service/voice_recorder_service.dart';
 import 'package:introva/widgets/daily_reminder_card.dart';
 import 'package:introva/widgets/introva_logo.dart';
@@ -531,5 +533,37 @@ void main() {
     expect(saved.enabled, isTrue);
     expect(saved.hour, 9);
     expect(saved.minute, 0);
+  });
+
+  testWidgets('SettingsScreen switches theme and shows policy, help, and logout',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    ThemeController.instance.resetForTest();
+    var loggedOut = false;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: SettingsScreen(onLogout: () => loggedOut = true),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Dark Mode'), findsOneWidget);
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Dark'), findsOneWidget);
+
+    await tester.tap(find.text('Dark Mode'));
+    await tester.pumpAndSettle();
+    expect(ThemeController.instance.themeMode, ThemeMode.dark);
+
+    await tester.scrollUntilVisible(find.text('Privacy Policy'), 200);
+    expect(find.text('Privacy Policy'), findsOneWidget);
+    expect(find.text('Help & Support'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Log Out'), 200);
+    await tester.tap(find.text('Log Out'));
+    await tester.pumpAndSettle();
+    expect(loggedOut, isTrue);
   });
 }
