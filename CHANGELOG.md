@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [45a52fd] - 2026-12-31 11:47:40 IST
+
+- **Progression**: `ace26cf` --> `85687bc` --> `45a52fd`
+- **Old Commit Hash**: `ace26cf` (changelog commit: `85687bc`)
+- **New Commit Hash**: `45a52fd`
+- **Timestamp (IST)**: `2026-12-31 11:47:40 IST`
+- **Commit Message**: `feat(progress): add learning progress dashboard with completed, pending topics, and practice activities`
+
+### Progression Summary
+Created ProgressStorage in lib/service/progress_storage.dart to persist completed topics and practice activities offline using SharedPreferences.
+Created ProgressDashboardScreen in lib/screens/progress_dashboard_screen.dart with a live Learning Progress percentage card, progress bar, and summary stat tiles.
+Added interactive Pending Topics, Completed Topics, and Practice Activities checklists that update progress instantly.
+Linked Progress Dashboard from HomeScreen and ProfileScreen, and verified with flutter analyze and flutter test (8/8 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (1,122 bytes, updated 2026-12-30 22:16:34) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [ace26cf] - 2026-12-31 11:45:20 IST
 
 - **Progression**: `1408004` --> `154b06f` --> `ace26cf`
