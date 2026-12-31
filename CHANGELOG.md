@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [61d477f] - 2026-12-31 11:25:38 IST
+
+- **Progression**: `b15871c` --> `54454cd` --> `61d477f`
+- **Old Commit Hash**: `b15871c` (changelog commit: `54454cd`)
+- **New Commit Hash**: `61d477f`
+- **Timestamp (IST)**: `2026-12-31 11:25:38 IST`
+- **Commit Message**: `feat(interview): add interview introduction guide page with examples and tips`
+
+### Progression Summary
+Created InterviewGuideScreen in lib/screens/interview_guide_screen.dart teaching the Present -> Past -> Future job interview intro formula.
+Added copyable Fresher/Student and Experienced Professional simple examples with Clipboard support and SnackBar feedback.
+Added useful confidence tips and a What to Avoid section styled with Material 3 cards.
+Linked Interview Introduction cards in HomeScreen and ExploreScreen to open the page, and verified with flutter analyze and flutter test (2/2 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (4,824 bytes, updated 2026-12-30 21:55:10) is the active newest session log.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [b15871c] - 2026-12-31 11:22:49 IST
 
 - **Progression**: `349eeb4` --> `6bacf7f` --> `b15871c`
