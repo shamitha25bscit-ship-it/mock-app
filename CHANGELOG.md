@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b593c66] - 2026-12-31 11:16:31 IST
+
+- **Progression**: `19544d4` --> `1d306a6` --> `b593c66`
+- **Old Commit Hash**: `19544d4` (changelog commit: `1d306a6`)
+- **New Commit Hash**: `b593c66`
+- **Timestamp (IST)**: `2026-12-31 11:16:31 IST`
+- **Commit Message**: `feat(auth): add login screen UI with email, password, forgot password, and Google sign-in`
+
+### Progression Summary
+Created LoginScreen in lib/screens/login_screen.dart with IntrovaLogo, email and password fields with validation, and a password visibility toggle.
+Added a Forgot password? dialog with reset link confirmation feedback and a primary Log In button with loading state.
+Added an OR divider and a Continue with Google sign-in UI button styled with a G badge.
+Updated lib/app.dart flow to Splash -> Login -> Home and expanded widget_test.dart; flutter analyze found no issues and flutter test passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (3,308 bytes, updated 2026-12-30 21:45:17) is the active newest session log.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [19544d4] - 2026-12-31 11:12:15 IST
 
 - **Progression**: `a73a35b` --> `fa4b12e` --> `19544d4`
