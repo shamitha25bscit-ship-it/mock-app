@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [484c628] - 2026-12-31 11:55:57 IST
+
+- **Progression**: `d16d823` --> `c80cabd` --> `484c628`
+- **Old Commit Hash**: `d16d823` (changelog commit: `c80cabd`)
+- **New Commit Hash**: `484c628`
+- **Timestamp (IST)**: `2026-12-31 11:55:57 IST`
+- **Commit Message**: `feat(badges): add achievement badges for completing topics and activities`
+
+### Progression Summary
+Created AchievementBadge model in lib/models/achievement_badge.dart with 7 unlockable badges: First Step, Rising Speaker, Halfway Hero, Topic Master, Action Taker, Practice Pro, and Introva Champion.
+Created reusable AchievementBadgesSection widget in lib/widgets/achievement_badges_section.dart showing unlocked badges with checkmarks and locked badges with requirements.
+Integrated AchievementBadgesSection into ProgressDashboardScreen so badges unlock live as topics and practice activities are completed.
+Added a unit test verifying badge unlock progression; flutter analyze passed and all 12 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (1,953 bytes, updated 2026-12-30 22:25:15) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [d16d823] - 2026-12-31 11:52:41 IST
 
 - **Progression**: `1ba5f58` --> `a565a7a` --> `d16d823`
