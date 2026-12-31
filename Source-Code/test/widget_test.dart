@@ -6,7 +6,7 @@ import 'package:introva/widgets/introva_logo.dart';
 
 void main() {
   testWidgets(
-      'App transitions from splash to login and then to modern home screen',
+      'App transitions from splash to login, register, and modern home screen',
       (tester) async {
     await tester.pumpWidget(const IntrovaApp());
 
@@ -26,18 +26,37 @@ void main() {
     expect(find.text('Forgot password?'), findsOneWidget);
     expect(find.text('Log In'), findsOneWidget);
     expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Sign Up'), findsOneWidget);
 
-    // Validate empty submit shows validation errors
-    await tester.tap(find.text('Log In'));
+    // Navigate to RegisterScreen
+    final signUpButton = find.text('Sign Up');
+    await tester.ensureVisible(signUpButton);
+    await tester.pumpAndSettle();
+    await tester.tap(signUpButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Full Name'), findsOneWidget);
+    expect(find.text('Confirm Password'), findsOneWidget);
+    expect(find.text('Create Account'), findsOneWidget);
+
+    // Validate mismatched passwords
+    final registerFields = find.byType(TextFormField);
+    await tester.enterText(registerFields.at(0), 'Shamitha');
+    await tester.enterText(registerFields.at(1), 'user@introva.app');
+    await tester.enterText(registerFields.at(2), 'secret123');
+    await tester.enterText(registerFields.at(3), 'different');
+    final createBtn = find.text('Create Account');
+    await tester.ensureVisible(createBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(createBtn);
     await tester.pump();
-    expect(find.text('Please enter your email'), findsOneWidget);
-    expect(find.text('Please enter your password'), findsOneWidget);
+    expect(find.text('Passwords do not match'), findsOneWidget);
 
-    // Enter valid credentials and log in
-    final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), 'user@introva.app');
-    await tester.enterText(fields.at(1), 'secret123');
-    await tester.tap(find.text('Log In'));
+    // Fix confirm password and create account
+    await tester.enterText(registerFields.at(3), 'secret123');
+    await tester.ensureVisible(createBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(createBtn);
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
 

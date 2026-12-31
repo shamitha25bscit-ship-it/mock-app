@@ -6,9 +6,11 @@ class LoginScreen extends StatefulWidget {
   const LoginScreen({
     super.key,
     required this.onLoginSuccess,
+    this.onCreateAccount,
   });
 
   final VoidCallback onLoginSuccess;
+  final VoidCallback? onCreateAccount;
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -353,6 +355,25 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
+                      if (widget.onCreateAccount != null) ...[
+                        const SizedBox(height: 20),
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              "Don't have an account?",
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: colors.onSurfaceVariant,
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: widget.onCreateAccount,
+                              child: const Text('Sign Up'),
+                            ),
+                          ],
+                        ),
+                      ],
                     ],
                   ),
                 ),

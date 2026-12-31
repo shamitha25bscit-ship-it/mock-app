@@ -4,10 +4,11 @@ import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/register_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 
-enum _AppStage { splash, login, home }
+enum _AppStage { splash, login, register, home }
 
 class IntrovaApp extends StatefulWidget {
   const IntrovaApp({super.key});
@@ -70,6 +71,15 @@ class _IntrovaAppState extends State<IntrovaApp> {
             _selectedIndex = 0;
             _stage = _AppStage.home;
           }),
+          onCreateAccount: () => setState(() => _stage = _AppStage.register),
+        ),
+      _AppStage.register => RegisterScreen(
+          key: const ValueKey('introva_register'),
+          onRegisterSuccess: () => setState(() {
+            _selectedIndex = 0;
+            _stage = _AppStage.home;
+          }),
+          onBackToLogin: () => setState(() => _stage = _AppStage.login),
         ),
       _AppStage.home => shell,
     };
