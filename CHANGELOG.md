@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b61412c] - 2026-12-31 14:17:48 IST
+
+- **Progression**: `70e9167` --> `36fb11f` --> `b61412c`
+- **Old Commit Hash**: `70e9167` (changelog commit: `36fb11f`)
+- **New Commit Hash**: `b61412c`
+- **Timestamp (IST)**: `2026-12-31 14:17:48 IST`
+- **Commit Message**: `build(android): set compileSdk 37 and raise Gradle HTTP timeouts for release APK`
+
+### Progression Summary
+Downloaded fastutil-8.4.0.jar directly into the Gradle cache (SHA1 verified) and installed Android SDK Platform 37.0 (android.jar verified).
+Set compileSdk = 37 in android/app/build.gradle.kts and increased Gradle HTTP connection/socket timeouts and retries in android/gradle.properties.
+Built the Introva Android release APK (arm64) in 329.4s with MaterialIcons tree-shaking (99.0% reduction).
+Copied the generated APK to apk/introva-1.0.0.apk (21,037,758 bytes, 20.06 MB); the binary is kept out of Git.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__00-39-46.log (0 bytes, created 2026-12-31 00:39:46) is the newest .log file.
+An earlier log, 2026-12-30__23-00-26.log (413 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [70e9167] - 2026-12-31 12:37:30 IST
 
 - **Progression**: `7f7a43f` --> `5239f6a` --> `70e9167`
