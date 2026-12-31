@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1ba5f58] - 2026-12-31 11:49:43 IST
+
+- **Progression**: `45a52fd` --> `967289d` --> `1ba5f58`
+- **Old Commit Hash**: `45a52fd` (changelog commit: `967289d`)
+- **New Commit Hash**: `1ba5f58`
+- **Timestamp (IST)**: `2026-12-31 11:49:43 IST`
+- **Commit Message**: `feat(saved): allow bookmarking favorite topics and viewing them in Saved section`
+
+### Progression Summary
+Created BookmarkService in lib/service/bookmark_service.dart (ChangeNotifier + SharedPreferences) to persist favorite topics offline.
+Created SavedScreen in lib/screens/saved_screen.dart listing bookmarked topics with Copy and Remove bookmark actions plus an empty state.
+Added live bookmark toggle buttons on every TopicsGuideScreen card and a Saved topics icon button in its AppBar.
+Linked Saved Topics from HomeScreen and ProfileScreen, and verified with flutter analyze and flutter test (9/9 passed).
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (1,369 bytes, updated 2026-12-30 22:18:51) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [45a52fd] - 2026-12-31 11:47:40 IST
 
 - **Progression**: `ace26cf` --> `85687bc` --> `45a52fd`
