@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'progress_dashboard_screen.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -36,6 +38,18 @@ class ProfileScreen extends StatelessWidget {
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: colors.onSurfaceVariant,
                     ),
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ProgressDashboardScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.insights_rounded),
+                label: const Text('Progress Dashboard'),
               ),
             ],
           ),

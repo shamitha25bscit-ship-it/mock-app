@@ -8,6 +8,7 @@ import 'package:introva/app.dart';
 import 'package:introva/screens/daily_tips_screen.dart';
 import 'package:introva/screens/intro_library_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
+import 'package:introva/screens/progress_dashboard_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/service/voice_recorder_service.dart';
@@ -293,5 +294,31 @@ void main() {
     await tester.pump();
     expect(find.text('First Day of Class Intro'), findsOneWidget);
     expect(find.text('Classroom Self Introduction'), findsNothing);
+  });
+
+  testWidgets('ProgressDashboardScreen tracks completed, pending topics, and progress',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+
+    await tester.pumpWidget(
+      const MaterialApp(home: ProgressDashboardScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Progress Dashboard'), findsOneWidget);
+    expect(find.text('LEARNING PROGRESS'), findsOneWidget);
+    expect(find.text('0%'), findsOneWidget);
+    expect(find.text('Pending Topics'), findsOneWidget);
+
+    final topicTile = find.text('Self Introduction');
+    await tester.ensureVisible(topicTile);
+    await tester.pumpAndSettle();
+    await tester.tap(topicTile);
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 completed'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(find.text('8%'), findsOneWidget);
   });
 }
