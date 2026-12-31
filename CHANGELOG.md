@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7f7a43f] - 2026-12-31 12:11:24 IST
+
+- **Progression**: `717abc5` --> `06b98dc` --> `7f7a43f`
+- **Old Commit Hash**: `717abc5` (changelog commit: `06b98dc`)
+- **New Commit Hash**: `7f7a43f`
+- **Timestamp (IST)**: `2026-12-31 12:11:24 IST`
+- **Commit Message**: `feat(settings): add settings page with dark/light mode, notifications, privacy policy, help, and logout`
+
+### Progression Summary
+Created ThemeController in lib/service/theme_controller.dart (ChangeNotifier + SharedPreferences) to persist Light, Dark, and System theme modes across restarts.
+Created SettingsScreen in lib/screens/settings_screen.dart with Dark/Light/System theme controls, DailyReminderCard notifications, Privacy Policy dialog, Help & Support dialog, and Log Out button.
+Wired live theme switching into IntrovaApp and added a Settings gear shortcut in ProfileScreen AppBar.
+Added a SettingsScreen widget test in widget_test.dart; flutter analyze passed and all 17 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (3,883 bytes, updated 2026-12-30 22:38:41) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [717abc5] - 2026-12-31 12:09:08 IST
 
 - **Progression**: `73e7138` --> `7436d0c` --> `717abc5`
