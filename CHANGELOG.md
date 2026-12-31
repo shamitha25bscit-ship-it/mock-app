@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [70e9167] - 2026-12-31 12:37:30 IST
+
+- **Progression**: `7f7a43f` --> `5239f6a` --> `70e9167`
+- **Old Commit Hash**: `7f7a43f` (changelog commit: `5239f6a`)
+- **New Commit Hash**: `70e9167`
+- **Timestamp (IST)**: `2026-12-31 12:37:30 IST`
+- **Commit Message**: `build(android): enable core library desugaring and set minSdk 23 for Firebase`
+
+### Progression Summary
+Verified the full Introva app with flutter analyze (0 issues) and flutter test (17/17 passed).
+Enabled core library desugaring (desugar_jdk_libs:2.1.4) for flutter_local_notifications and set minSdk = maxOf(flutter.minSdkVersion, 23) for Firebase in android/app/build.gradle.kts.
+Attempted release APK builds (universal and arm64-only); Gradle repeatedly hit Read timed out downloading kotlin-gradle-plugin-1.7.10 and fastutil-8.4.0 from repo.maven.apache.org inside :audioplayers_android.
+No APK artifact was fabricated or committed; offline-first mode remains active until flutterfire configure is run.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__23-00-26.log (16 bytes, updated 2026-12-30 23:00:31) is the newest .log file.
+An earlier session log, 2026-12-30__22-05-19.log (3,883 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [7f7a43f] - 2026-12-31 12:11:24 IST
 
 - **Progression**: `717abc5` --> `06b98dc` --> `7f7a43f`
