@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [349eeb4] - 2026-12-31 11:21:15 IST
+
+- **Progression**: `9d3422b` --> `433bb45` --> `349eeb4`
+- **Old Commit Hash**: `9d3422b` (changelog commit: `433bb45`)
+- **New Commit Hash**: `349eeb4`
+- **Timestamp (IST)**: `2026-12-31 11:21:15 IST`
+- **Commit Message**: `feat(search): add functional search bar and category filters for intros, topics, and interviews`
+
+### Progression Summary
+Extended IntrovaItem in lib/models/introva_item.dart with category, keywords, and sampleText fields.
+Updated IntrovaService in lib/service/introva_service.dart with rich entries for Self Introduction, Students Introduction, Topics, and Interview plus a search() helper.
+Upgraded HomeScreen with category filter chips (All, Self Intro, Students, Topics, Interview), live multi-field search, reset button, and a detail bottom sheet.
+Updated widget_test.dart to test searching each category and opening a script sheet; flutter analyze found no issues and flutter test passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (3,976 bytes, updated 2026-12-30 21:50:34) is the active newest session log.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [9d3422b] - 2026-12-31 11:19:37 IST
 
 - **Progression**: `b593c66` --> `0020199` --> `9d3422b`
