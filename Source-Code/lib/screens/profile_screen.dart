@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'progress_dashboard_screen.dart';
+import 'quiz_screen.dart';
 import 'saved_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -63,6 +64,18 @@ class ProfileScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.bookmarks_outlined),
                 label: const Text('Saved Topics'),
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const QuizScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.quiz_outlined),
+                label: const Text('Confidence Quiz'),
               ),
             ],
           ),

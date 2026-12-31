@@ -8,6 +8,7 @@ import 'daily_tips_screen.dart';
 import 'interview_guide_screen.dart';
 import 'intro_library_screen.dart';
 import 'progress_dashboard_screen.dart';
+import 'quiz_screen.dart';
 import 'saved_screen.dart';
 import 'topics_guide_screen.dart';
 
@@ -553,6 +554,64 @@ class _HomeScreenState extends State<HomeScreen> {
                       Icon(
                         Icons.chevron_right_rounded,
                         color: colors.onSurfaceVariant,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              color: colors.secondaryContainer.withValues(alpha: 0.55),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const QuizScreen(),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: colors.secondary,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          Icons.quiz_rounded,
+                          color: colors.onSecondary,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Multiple Choice Quiz',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: colors.onSecondaryContainer,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Test your knowledge across all 6 categories',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onSecondaryContainer,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: colors.onSecondaryContainer,
                       ),
                     ],
                   ),

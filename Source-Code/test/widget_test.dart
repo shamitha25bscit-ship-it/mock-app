@@ -9,9 +9,11 @@ import 'package:introva/screens/daily_tips_screen.dart';
 import 'package:introva/screens/intro_library_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/progress_dashboard_screen.dart';
+import 'package:introva/screens/quiz_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/bookmark_service.dart';
 import 'package:introva/service/introva_service.dart';
+import 'package:introva/service/quiz_service.dart';
 import 'package:introva/service/voice_recorder_service.dart';
 import 'package:introva/widgets/introva_logo.dart';
 import 'package:introva/widgets/voice_recorder_card.dart';
@@ -349,5 +351,37 @@ void main() {
     await tester.tap(find.byTooltip('Remove bookmark'));
     await tester.pumpAndSettle();
     expect(find.text('No saved topics yet'), findsOneWidget);
+  });
+
+  test('QuizService provides questions for every category', () {
+    const service = QuizService();
+    for (final category in QuizService.categories.where((c) => c != 'All')) {
+      expect(
+        service.questionsFor(category).length,
+        greaterThanOrEqualTo(3),
+        reason: 'Expected at least 3 quiz questions in "$category"',
+      );
+    }
+  });
+
+  testWidgets('QuizScreen answers a question and updates score', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: QuizScreen(initialCategory: 'Interview')),
+    );
+
+    expect(find.text('Confidence Quiz'), findsOneWidget);
+    expect(find.text('Question 1 of 3'), findsOneWidget);
+    expect(find.text('Score: 0'), findsOneWidget);
+
+    await tester.tap(find.text('Present -> Past -> Future'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Score: 1'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Next Question'),
+      150,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Next Question'), findsOneWidget);
   });
 }
