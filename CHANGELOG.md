@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b15871c] - 2026-12-31 11:22:49 IST
+
+- **Progression**: `349eeb4` --> `6bacf7f` --> `b15871c`
+- **Old Commit Hash**: `349eeb4` (changelog commit: `6bacf7f`)
+- **New Commit Hash**: `b15871c`
+- **Timestamp (IST)**: `2026-12-31 11:22:49 IST`
+- **Commit Message**: `feat(categories): add Students, Freshers, Professional, Interview, College Activities, and Daily Communication`
+
+### Progression Summary
+Updated IntrovaService categories to include Students, Freshers, Professional, Interview, College Activities, and Daily Communication (plus All).
+Added tailored intro scripts and communication guides for every category so search and filter chips return relevant results.
+Upgraded ExploreScreen with interactive category filter chips and a sample script detail bottom sheet.
+Expanded widget_test.dart with a unit test verifying all 6 categories and an updated app flow test; flutter analyze found no issues and both tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (4,311 bytes, updated 2026-12-30 21:52:37) is the active newest session log.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [349eeb4] - 2026-12-31 11:21:15 IST
 
 - **Progression**: `9d3422b` --> `433bb45` --> `349eeb4`
