@@ -4,6 +4,7 @@ import '../models/achievement_badge.dart';
 import '../service/auth_service.dart';
 import '../service/bookmark_service.dart';
 import '../service/progress_storage.dart';
+import '../widgets/daily_reminder_card.dart';
 import '../widgets/section_header.dart';
 import 'progress_dashboard_screen.dart';
 import 'quiz_screen.dart';
@@ -292,6 +293,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         ),
                 ),
               ),
+              const SizedBox(height: 22),
+              const DailyReminderCard(),
               const SizedBox(height: 22),
               FilledButton.icon(
                 onPressed: () =>

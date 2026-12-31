@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/daily_reminder_card.dart';
 import '../widgets/section_header.dart';
 
 class DailyTip {
@@ -242,6 +243,8 @@ class _DailyTipsScreenState extends State<DailyTipsScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 20),
+          const DailyReminderCard(),
           const SizedBox(height: 24),
           SectionHeader(
             title: 'Today’s 2-Minute Checklist',

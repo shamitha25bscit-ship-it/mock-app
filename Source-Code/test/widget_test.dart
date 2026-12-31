@@ -15,10 +15,12 @@ import 'package:introva/screens/quiz_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/auth_service.dart';
 import 'package:introva/service/bookmark_service.dart';
+import 'package:introva/service/daily_reminder_service.dart';
 import 'package:introva/service/firestore_service.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/service/quiz_service.dart';
 import 'package:introva/service/voice_recorder_service.dart';
+import 'package:introva/widgets/daily_reminder_card.dart';
 import 'package:introva/widgets/introva_logo.dart';
 import 'package:introva/widgets/voice_recorder_card.dart';
 
@@ -505,5 +507,29 @@ void main() {
     expect(validReset.success, isTrue);
 
     await AuthService.instance.signOut();
+  });
+
+  testWidgets('DailyReminderCard toggles and saves daily reminder preferences',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    DailyReminderService.instance.disablePlatformSchedulingForTest();
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: DailyReminderCard()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daily Reminders'), findsOneWidget);
+    expect(find.text('Change time'), findsOneWidget);
+
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+
+    final saved = await DailyReminderService.instance.loadSettings();
+    expect(saved.enabled, isTrue);
+    expect(saved.hour, 9);
+    expect(saved.minute, 0);
   });
 }
