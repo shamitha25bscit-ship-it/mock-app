@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../models/achievement_badge.dart';
 import '../service/progress_storage.dart';
+import '../widgets/achievement_badges_section.dart';
 import '../widgets/section_header.dart';
 
 class ProgressDashboardScreen extends StatefulWidget {
@@ -104,6 +106,12 @@ class _ProgressDashboardScreenState extends State<ProgressDashboardScreen> {
     final doneUnits = completedList.length + _completedActivities.length;
     final progress = totalUnits == 0 ? 0.0 : doneUnits / totalUnits;
     final percent = (progress * 100).round();
+    final badges = AchievementBadge.evaluate(
+      completedTopics: completedList.length,
+      totalTopics: ProgressDashboardScreen.allTopics.length,
+      completedActivities: _completedActivities.length,
+      totalActivities: ProgressDashboardScreen.practiceActivities.length,
+    );
 
     return Scaffold(
       appBar: AppBar(title: const Text('Progress Dashboard')),
@@ -209,6 +217,8 @@ class _ProgressDashboardScreenState extends State<ProgressDashboardScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 26),
+                AchievementBadgesSection(badges: badges),
                 const SizedBox(height: 26),
                 SectionHeader(
                   title: 'Pending Topics',

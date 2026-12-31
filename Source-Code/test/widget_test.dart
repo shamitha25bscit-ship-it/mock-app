@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:introva/app.dart';
+import 'package:introva/models/achievement_badge.dart';
 import 'package:introva/screens/daily_tips_screen.dart';
 import 'package:introva/screens/intro_library_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
@@ -311,17 +312,17 @@ void main() {
     expect(find.text('Progress Dashboard'), findsOneWidget);
     expect(find.text('LEARNING PROGRESS'), findsOneWidget);
     expect(find.text('0%'), findsOneWidget);
-    expect(find.text('Pending Topics'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Achievement Badges'), 150);
+    expect(find.text('Achievement Badges'), findsOneWidget);
 
+    await tester.scrollUntilVisible(find.text('Self Introduction'), 150);
     final topicTile = find.text('Self Introduction');
-    await tester.ensureVisible(topicTile);
-    await tester.pumpAndSettle();
     await tester.tap(topicTile);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.text('1 completed'), 150);
     expect(find.text('1 completed'), findsOneWidget);
-    await tester.drag(find.byType(ListView), const Offset(0, 400));
-    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('8%'), -300);
     expect(find.text('8%'), findsOneWidget);
   });
 
@@ -383,5 +384,42 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(find.text('Next Question'), findsOneWidget);
+  });
+
+  test('AchievementBadge unlocks badges as topics and activities complete', () {
+    final startBadges = AchievementBadge.evaluate(
+      completedTopics: 0,
+      totalTopics: 8,
+      completedActivities: 0,
+      totalActivities: 5,
+    );
+    expect(startBadges.where((b) => b.unlocked), isEmpty);
+
+    final topicBadges = AchievementBadge.evaluate(
+      completedTopics: 8,
+      totalTopics: 8,
+      completedActivities: 0,
+      totalActivities: 5,
+    );
+    expect(
+      topicBadges.firstWhere((b) => b.id == 'first_step').unlocked,
+      isTrue,
+    );
+    expect(
+      topicBadges.firstWhere((b) => b.id == 'topic_master').unlocked,
+      isTrue,
+    );
+    expect(
+      topicBadges.firstWhere((b) => b.id == 'introva_champion').unlocked,
+      isFalse,
+    );
+
+    final allBadges = AchievementBadge.evaluate(
+      completedTopics: 8,
+      totalTopics: 8,
+      completedActivities: 5,
+      totalActivities: 5,
+    );
+    expect(allBadges.every((b) => b.unlocked), isTrue);
   });
 }
