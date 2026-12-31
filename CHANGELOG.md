@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a01e832] - 2026-12-31 12:03:45 IST
+
+- **Progression**: `1a34837` --> `5689bcb` --> `a01e832`
+- **Old Commit Hash**: `1a34837` (changelog commit: `5689bcb`)
+- **New Commit Hash**: `a01e832`
+- **Timestamp (IST)**: `2026-12-31 12:03:45 IST`
+- **Commit Message**: `feat(firebase): integrate Cloud Firestore for profiles, bookmarks, practice drafts, quiz results, and progress`
+
+### Progression Summary
+Added FirebaseBootstrap in lib/service/firebase_bootstrap.dart to initialize Firebase safely while keeping offline-first fallback when unconfigured.
+Created FirestoreService in lib/service/firestore_service.dart covering user profiles, bookmarked topics, practice drafts, quiz results, and learning progress.
+Wired Firestore sync into main.dart, IntrovaApp, BookmarkService, SelfIntroStorage, ProgressStorage, PracticeScreen, and QuizScreen.
+Documented Firebase setup and rules in Source-Code/FIREBASE_SETUP.md; flutter analyze passed and all 14 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (3,459 bytes, updated 2026-12-30 22:33:11) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [1a34837] - 2026-12-31 11:57:53 IST
 
 - **Progression**: `484c628` --> `795ccb7` --> `1a34837`
