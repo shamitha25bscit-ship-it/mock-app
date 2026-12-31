@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9d3422b] - 2026-12-31 11:19:37 IST
+
+- **Progression**: `b593c66` --> `0020199` --> `9d3422b`
+- **Old Commit Hash**: `b593c66` (changelog commit: `0020199`)
+- **New Commit Hash**: `9d3422b`
+- **Timestamp (IST)**: `2026-12-31 11:19:37 IST`
+- **Commit Message**: `feat(auth): add registration screen with name, email, password, confirm password, and Create Account`
+
+### Progression Summary
+Created RegisterScreen in lib/screens/register_screen.dart with Full Name, Email, Password, and Confirm Password fields plus validation and visibility toggles.
+Added a Create Account button with loading state and a Log In link to switch back to LoginScreen.
+Added a Sign Up link on LoginScreen and switched both auth footer rows to Wrap to prevent narrow-screen overflow.
+Wired RegisterScreen into lib/app.dart and expanded widget_test.dart; flutter analyze found no issues and flutter test passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (3,815 bytes, updated 2026-12-30 21:49:14) is the active newest session log.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [b593c66] - 2026-12-31 11:16:31 IST
 
 - **Progression**: `19544d4` --> `1d306a6` --> `b593c66`
