@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'progress_dashboard_screen.dart';
+import 'saved_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -50,6 +51,18 @@ class ProfileScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.insights_rounded),
                 label: const Text('Progress Dashboard'),
+              ),
+              const SizedBox(height: 10),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const SavedScreen(),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.bookmarks_outlined),
+                label: const Text('Saved Topics'),
               ),
             ],
           ),

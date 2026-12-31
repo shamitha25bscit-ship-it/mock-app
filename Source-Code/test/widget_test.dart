@@ -10,6 +10,7 @@ import 'package:introva/screens/intro_library_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/progress_dashboard_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
+import 'package:introva/service/bookmark_service.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/service/voice_recorder_service.dart';
 import 'package:introva/widgets/introva_logo.dart';
@@ -320,5 +321,33 @@ void main() {
     await tester.drag(find.byType(ListView), const Offset(0, 400));
     await tester.pumpAndSettle();
     expect(find.text('8%'), findsOneWidget);
+  });
+
+  testWidgets('Users can bookmark a topic and view it in SavedScreen',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    BookmarkService.instance.resetForTest();
+
+    await tester.pumpWidget(
+      const MaterialApp(home: TopicsGuideScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    // Bookmark the first topic (Self Introduction)
+    await tester.tap(find.byTooltip('Bookmark topic').first);
+    await tester.pumpAndSettle();
+    expect(BookmarkService.instance.isBookmarked('Self Introduction'), isTrue);
+
+    // Open Saved Topics screen from AppBar
+    await tester.tap(find.byTooltip('Saved topics'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Saved Topics'), findsOneWidget);
+    expect(find.text('Self Introduction'), findsOneWidget);
+
+    // Remove bookmark inside SavedScreen
+    await tester.tap(find.byTooltip('Remove bookmark'));
+    await tester.pumpAndSettle();
+    expect(find.text('No saved topics yet'), findsOneWidget);
   });
 }
