@@ -1,20 +1,31 @@
-# Source-Code/
+# Introva
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+A clean Flutter application with separated folders for `screens`, `widgets`, `models`, `service`, and `assets`.
 
-```powershell
-cd Source-Code
+## Project Structure
+
+```text
+Source-Code/
+├── assets/
+│   ├── icons/
+│   └── images/
+├── lib/
+│   ├── main.dart
+│   ├── app.dart
+│   ├── models/
+│   ├── screens/
+│   ├── service/
+│   ├── theme/
+│   └── widgets/
+└── test/
+    └── widget_test.dart
+```
+
+## Run
+
+```bash
 flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
-flutter build apk --release
+flutter analyze
+flutter test
+flutter run
 ```
-
-## Starting a new project here
-
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
