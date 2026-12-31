@@ -277,7 +277,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Practice self intros, student intros, topics, and interviews',
+                    'Practice intros for students, freshers, professionals, and more',
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -306,7 +306,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ? '${items.length} ${items.length == 1 ? 'result' : 'results'}'
                     '${_query.isNotEmpty ? ' for "$_query"' : ''}'
                     '${_selectedCategory != 'All' ? ' in $_selectedCategory' : ''}'
-                : 'Self intro, students intro, topics, and interview guides',
+                : 'Students, freshers, professional, interview, and daily guides',
           ),
           const SizedBox(height: 12),
           if (items.isEmpty)

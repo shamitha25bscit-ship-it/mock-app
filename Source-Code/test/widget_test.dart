@@ -2,11 +2,35 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:introva/app.dart';
+import 'package:introva/service/introva_service.dart';
 import 'package:introva/widgets/introva_logo.dart';
 
 void main() {
+  test('IntrovaService includes all requested categories', () {
+    expect(
+      IntrovaService.categories,
+      containsAll([
+        'Students',
+        'Freshers',
+        'Professional',
+        'Interview',
+        'College Activities',
+        'Daily Communication',
+      ]),
+    );
+
+    const service = IntrovaService();
+    for (final category in IntrovaService.categories.where((c) => c != 'All')) {
+      expect(
+        service.search('', category: category),
+        isNotEmpty,
+        reason: 'Expected at least one item in category "$category"',
+      );
+    }
+  });
+
   testWidgets(
-      'App flow verifies splash, auth, and functional home search for intros, topics, and interview',
+      'App flow verifies splash, auth, categories, and functional home search',
       (tester) async {
     await tester.pumpWidget(const IntrovaApp());
 
@@ -53,24 +77,23 @@ void main() {
     expect(find.text('Students Introduction'), findsOneWidget);
     expect(find.text('Interview HR Q&A Prep'), findsNothing);
 
+    // Search for "freshers" finds fresher guides
+    await tester.enterText(find.byType(TextField), 'freshers');
+    await tester.pump();
+    expect(find.text('Freshers Self Introduction'), findsOneWidget);
+
+    // Search for "professional" finds professional guides
+    await tester.enterText(find.byType(TextField), 'professional');
+    await tester.pump();
+    expect(find.text('Professional Elevator Pitch'), findsOneWidget);
+
     // Search for "interview" finds interview guides
     await tester.enterText(find.byType(TextField), 'interview');
     await tester.pump();
     expect(find.text('Interview Introduction'), findsOneWidget);
-    expect(find.text('Students Introduction'), findsNothing);
-
-    // Search for "topics" finds speaking & GD topics
-    await tester.enterText(find.byType(TextField), 'topics');
-    await tester.pump();
-    expect(find.text('Public Speaking Topics'), findsOneWidget);
-
-    // Search for "self" finds self introductions
-    await tester.enterText(find.byType(TextField), 'self');
-    await tester.pump();
-    expect(find.text('Self Introduction'), findsOneWidget);
 
     // Tap result to open sample script bottom sheet
-    await tester.tap(find.text('Self Introduction'));
+    await tester.tap(find.text('Interview Introduction'));
     await tester.pumpAndSettle();
     expect(find.text('Got it'), findsOneWidget);
   });
