@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:introva/app.dart';
+import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/widgets/introva_logo.dart';
@@ -33,6 +35,7 @@ void main() {
   testWidgets(
       'App flow verifies splash, auth, categories, and functional home search',
       (tester) async {
+    SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const IntrovaApp());
 
     // Splash screen content is visible on startup
@@ -117,5 +120,56 @@ void main() {
     expect(find.text('Simple Meaning'), findsWidgets);
     expect(find.text('Sample Intro'), findsWidgets);
     expect(find.text('Practical Example'), findsWidgets);
+  });
+
+  testWidgets('PracticeScreen lets users write, save, and edit a self intro',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+
+    await tester.pumpWidget(
+      const MaterialApp(home: PracticeScreen()),
+    );
+    await tester.pumpAndSettle();
+
+    // Write and save a self intro
+    await tester.enterText(
+      find.byKey(const ValueKey('intro_title_field')),
+      'My Student Intro',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('intro_content_field')),
+      'Hi, I am Shamitha, a BSc IT student passionate about Flutter.',
+    );
+    await tester.pump();
+    final saveBtn = find.text('Save Intro');
+    await tester.ensureVisible(saveBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(saveBtn);
+    await tester.pumpAndSettle();
+
+    expect(find.text('My Student Intro'), findsOneWidget);
+
+    // Edit the saved intro
+    final editButton = find.byTooltip('Edit');
+    await tester.ensureVisible(editButton);
+    await tester.pumpAndSettle();
+    await tester.tap(editButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Save Changes'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('intro_content_field')),
+      'Hi, I am Shamitha. I build clean Flutter apps with confidence.',
+    );
+    final saveChangesBtn = find.text('Save Changes');
+    await tester.ensureVisible(saveChangesBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(saveChangesBtn);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Hi, I am Shamitha. I build clean Flutter apps with confidence.'),
+      findsOneWidget,
+    );
   });
 }

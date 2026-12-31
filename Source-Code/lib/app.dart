@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/practice_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/splash_screen.dart';
@@ -27,9 +28,10 @@ class _IntrovaAppState extends State<IntrovaApp> {
     final destinations = <Widget>[
       HomeScreen(
         onExplore: () => setState(() => _selectedIndex = 1),
-        onProfile: () => setState(() => _selectedIndex = 2),
+        onProfile: () => setState(() => _selectedIndex = 3),
       ),
       const ExploreScreen(),
+      const PracticeScreen(),
       const ProfileScreen(),
     ];
 
@@ -50,6 +52,11 @@ class _IntrovaAppState extends State<IntrovaApp> {
             icon: Icon(Icons.explore_outlined),
             selectedIcon: Icon(Icons.explore),
             label: 'Explore',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.edit_note_outlined),
+            selectedIcon: Icon(Icons.edit_note),
+            label: 'Practice',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
