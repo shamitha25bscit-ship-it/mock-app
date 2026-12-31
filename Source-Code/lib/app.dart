@@ -2,9 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
+
+enum _AppStage { splash, login, home }
 
 class IntrovaApp extends StatefulWidget {
   const IntrovaApp({super.key});
@@ -15,7 +18,7 @@ class IntrovaApp extends StatefulWidget {
 
 class _IntrovaAppState extends State<IntrovaApp> {
   final ThemeMode _themeMode = ThemeMode.system;
-  bool _showSplash = true;
+  _AppStage _stage = _AppStage.splash;
   int _selectedIndex = 0;
 
   @override
@@ -56,6 +59,21 @@ class _IntrovaAppState extends State<IntrovaApp> {
       ),
     );
 
+    final Widget currentScreen = switch (_stage) {
+      _AppStage.splash => SplashScreen(
+          key: const ValueKey('introva_splash'),
+          onFinished: () => setState(() => _stage = _AppStage.login),
+        ),
+      _AppStage.login => LoginScreen(
+          key: const ValueKey('introva_login'),
+          onLoginSuccess: () => setState(() {
+            _selectedIndex = 0;
+            _stage = _AppStage.home;
+          }),
+        ),
+      _AppStage.home => shell,
+    };
+
     return MaterialApp(
       title: 'Introva',
       debugShowCheckedModeBanner: false,
@@ -66,12 +84,7 @@ class _IntrovaAppState extends State<IntrovaApp> {
         duration: const Duration(milliseconds: 500),
         switchInCurve: Curves.easeOut,
         switchOutCurve: Curves.easeIn,
-        child: _showSplash
-            ? SplashScreen(
-                key: const ValueKey('introva_splash'),
-                onFinished: () => setState(() => _showSplash = false),
-              )
-            : shell,
+        child: currentScreen,
       ),
     );
   }
