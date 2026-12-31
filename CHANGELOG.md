@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c809482] - 2026-12-31 11:39:03 IST
+
+- **Progression**: `cd9f3a1` --> `92d4574` --> `c809482`
+- **Old Commit Hash**: `cd9f3a1` (changelog commit: `92d4574`)
+- **New Commit Hash**: `c809482`
+- **Timestamp (IST)**: `2026-12-31 11:39:03 IST`
+- **Commit Message**: `feat(audio): add voice recording and playback to practice section`
+
+### Progression Summary
+Added record, audioplayers, and path_provider packages in pubspec.yaml and declared RECORD_AUDIO permission in AndroidManifest.xml.
+Created VoiceRecorderService in lib/service/voice_recorder_service.dart supporting cross-platform recording and playback.
+Created VoiceRecorderCard in lib/widgets/voice_recorder_card.dart with Record/Stop, Listen/Stop, timer, progress bar, and Delete controls, and integrated it into PracticeScreen.
+Added a VoiceRecorderCard widget test with a fake service; flutter analyze found no issues and all 5 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (580 bytes, updated 2026-12-30 22:08:26) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [cd9f3a1] - 2026-12-31 11:36:35 IST
 
 - **Progression**: `b5eb55f` --> `7db9b3b` --> `cd9f3a1`
