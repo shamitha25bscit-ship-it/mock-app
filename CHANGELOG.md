@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e2a40b2] - 2026-12-31 11:01:59 IST
+
+- **Progression**: `722074d` --> `f1458a9` --> `e2a40b2`
+- **Old Commit Hash**: `722074d` (changelog commit: `f1458a9`)
+- **New Commit Hash**: `e2a40b2`
+- **Timestamp (IST)**: `2026-12-31 11:01:59 IST`
+- **Commit Message**: `feat(introva): add animated splash screen and remove root template README`
+
+### Progression Summary
+Added an animated SplashScreen for Introva with gradient app logo, app name, 'Introduce your confidence' tagline, and smooth progress loading.
+Wired SplashScreen into IntrovaApp with an AnimatedSwitcher fade transition into the main Home/Explore/Profile navigation shell.
+Deleted the root template README.md as requested while keeping Source-Code/README.md for Introva.
+Updated widget_test.dart with splash and navigation tests; flutter analyze passed with 0 issues and both tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (2,039 bytes, updated 2026-12-30 21:28:47) is the active newest session log.
+An earlier session log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [722074d] - 2026-12-31 10:52:33 IST
 
 - **Progression**: `a95a8d8` --> `722074d`
