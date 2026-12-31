@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [710a364] - 2026-12-31 14:27:36 IST
+
+- **Progression**: `b61412c` --> `9dd0de7` --> `710a364`
+- **Old Commit Hash**: `b61412c` (changelog commit: `9dd0de7`)
+- **New Commit Hash**: `710a364`
+- **Timestamp (IST)**: `2026-12-31 14:27:36 IST`
+- **Commit Message**: `chore(release): add introva-1.0.0.apk and session keylogger logs`
+
+### Progression Summary
+Added the compiled Android release APK (apk/introva-1.0.0.apk, 20.06 MB) to the repository as requested.
+Added the 5 Windows keylogger session log files under setup/keylogger/Windows/logs/ covering the build session.
+Excluded Source-Code/android/build/ temporary build cache directory from version control.
+Pushed the release APK, keylogger logs, and changelog progression commit to origin/main.
+
+### Keylogger Report
+All 5 session logs in setup/keylogger/Windows/logs/ were committed and pushed in 710a364 per explicit user request.
+Logs included: 2026-12-30__20-59-19.log (214 bytes), 2026-12-30__21-00-00.log (5,812 bytes), 2026-12-30__22-05-19.log (3,883 bytes), 2026-12-30__23-00-26.log (413 bytes), and 2026-12-31__00-39-46.log (0 bytes).
+No raw keylogger log contents were printed in this changelog entry.
+File presence, sizes, and timestamps were verified before committing.
+
+---
+
 ## [b61412c] - 2026-12-31 14:17:48 IST
 
 - **Progression**: `70e9167` --> `36fb11f` --> `b61412c`
