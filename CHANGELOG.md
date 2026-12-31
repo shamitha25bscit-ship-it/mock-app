@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a73a35b] - 2026-12-31 11:08:02 IST
+
+- **Progression**: `e2a40b2` --> `02e268c` --> `a73a35b`
+- **Old Commit Hash**: `e2a40b2` (changelog commit: `02e268c`)
+- **New Commit Hash**: `a73a35b`
+- **Timestamp (IST)**: `2026-12-31 11:08:02 IST`
+- **Commit Message**: `feat(ui): add animated splash screen with logo, tagline, and loading`
+
+### Progression Summary
+Added a reusable IntrovaLogo widget in lib/widgets/introva_logo.dart with gradient styling and soft glow shadow.
+Created SplashScreen in lib/screens/splash_screen.dart featuring the logo, Introva app name, tagline 'Introduce your confidence', and smooth progress bar loading.
+Updated IntrovaApp in lib/app.dart to display SplashScreen on launch and transition smoothly to the main navigation shell using AnimatedSwitcher.
+Updated widget_test.dart to verify the splash screen content and transition; flutter analyze found no issues and flutter test passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__21-00-00.log (2,133 bytes, updated 2026-12-30 21:33:51) is the newest .log file.
+An earlier log, 2026-12-30__20-59-19.log (214 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [e2a40b2] - 2026-12-31 11:01:59 IST
 
 - **Progression**: `722074d` --> `f1458a9` --> `e2a40b2`
