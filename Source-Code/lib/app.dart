@@ -22,6 +22,19 @@ class _IntrovaAppState extends State<IntrovaApp> {
   final ThemeMode _themeMode = ThemeMode.system;
   _AppStage _stage = _AppStage.splash;
   int _selectedIndex = 0;
+  String _userName = 'Introva Learner';
+  String _userEmail = 'learner@introva.app';
+
+  String _nameFromEmail(String email) {
+    final local = email.split('@').first.trim();
+    if (local.isEmpty) return 'Introva Learner';
+    final cleaned = local.replaceAll(RegExp(r'[._-]+'), ' ');
+    return cleaned
+        .split(' ')
+        .where((w) => w.isNotEmpty)
+        .map((w) => '${w[0].toUpperCase()}${w.substring(1)}')
+        .join(' ');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +45,10 @@ class _IntrovaAppState extends State<IntrovaApp> {
       ),
       const ExploreScreen(),
       const PracticeScreen(),
-      const ProfileScreen(),
+      ProfileScreen(
+        userName: _userName,
+        userEmail: _userEmail,
+      ),
     ];
 
     final shell = Scaffold(
@@ -74,7 +90,9 @@ class _IntrovaAppState extends State<IntrovaApp> {
         ),
       _AppStage.login => LoginScreen(
           key: const ValueKey('introva_login'),
-          onLoginSuccess: () => setState(() {
+          onLoginSuccess: (email) => setState(() {
+            _userEmail = email;
+            _userName = _nameFromEmail(email);
             _selectedIndex = 0;
             _stage = _AppStage.home;
           }),
@@ -82,7 +100,9 @@ class _IntrovaAppState extends State<IntrovaApp> {
         ),
       _AppStage.register => RegisterScreen(
           key: const ValueKey('introva_register'),
-          onRegisterSuccess: () => setState(() {
+          onRegisterSuccess: (name, email) => setState(() {
+            _userName = name;
+            _userEmail = email;
             _selectedIndex = 0;
             _stage = _AppStage.home;
           }),

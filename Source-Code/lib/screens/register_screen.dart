@@ -9,7 +9,7 @@ class RegisterScreen extends StatefulWidget {
     required this.onBackToLogin,
   });
 
-  final VoidCallback onRegisterSuccess;
+  final void Function(String name, String email) onRegisterSuccess;
   final VoidCallback onBackToLogin;
 
   @override
@@ -44,7 +44,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
     Future<void>.delayed(const Duration(milliseconds: 350), () {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-      widget.onRegisterSuccess();
+      widget.onRegisterSuccess(
+        _nameController.text.trim(),
+        _emailController.text.trim(),
+      );
     });
   }
 

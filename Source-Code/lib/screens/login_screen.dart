@@ -9,7 +9,7 @@ class LoginScreen extends StatefulWidget {
     this.onCreateAccount,
   });
 
-  final VoidCallback onLoginSuccess;
+  final void Function(String email) onLoginSuccess;
   final VoidCallback? onCreateAccount;
 
   @override
@@ -39,7 +39,7 @@ class _LoginScreenState extends State<LoginScreen> {
     Future<void>.delayed(const Duration(milliseconds: 350), () {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-      widget.onLoginSuccess();
+      widget.onLoginSuccess(_emailController.text.trim());
     });
   }
 
@@ -51,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
         behavior: SnackBarBehavior.floating,
       ),
     );
-    widget.onLoginSuccess();
+    widget.onLoginSuccess('google.user@introva.app');
   }
 
   void _showForgotPasswordDialog() {

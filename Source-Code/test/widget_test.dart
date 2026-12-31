@@ -9,6 +9,7 @@ import 'package:introva/models/achievement_badge.dart';
 import 'package:introva/screens/daily_tips_screen.dart';
 import 'package:introva/screens/intro_library_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
+import 'package:introva/screens/profile_screen.dart';
 import 'package:introva/screens/progress_dashboard_screen.dart';
 import 'package:introva/screens/quiz_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
@@ -421,5 +422,31 @@ void main() {
       totalActivities: 5,
     );
     expect(allBadges.every((b) => b.unlocked), isTrue);
+  });
+
+  testWidgets(
+      'ProfileScreen displays user info, avatar initials, saved topics, and stats',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    BookmarkService.instance.resetForTest();
+    await BookmarkService.instance.toggle('Self Introduction');
+
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: ProfileScreen(
+          userName: 'Shamitha Rao',
+          userEmail: 'shamitha@introva.app',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Shamitha Rao'), findsOneWidget);
+    expect(find.text('shamitha@introva.app'), findsOneWidget);
+    expect(find.text('SR'), findsOneWidget);
+    expect(find.text('Learning Statistics'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.text('Self Introduction'), 150);
+    expect(find.text('Self Introduction'), findsOneWidget);
   });
 }
