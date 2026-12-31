@@ -6,6 +6,7 @@ import '../widgets/introva_card.dart';
 import '../widgets/section_header.dart';
 import 'daily_tips_screen.dart';
 import 'interview_guide_screen.dart';
+import 'intro_library_screen.dart';
 import 'topics_guide_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -377,6 +378,64 @@ class _HomeScreenState extends State<HomeScreen> {
                       Icon(
                         Icons.chevron_right_rounded,
                         color: colors.onSecondaryContainer,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              color: colors.tertiaryContainer.withValues(alpha: 0.65),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const IntroLibraryScreen(),
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: colors.tertiary,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Icon(
+                          Icons.library_books_rounded,
+                          color: colors.onTertiary,
+                        ),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Sample Intro Library',
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: colors.onTertiaryContainer,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              'Students, teachers, employees, business & job seekers',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colors.onTertiaryContainer,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(
+                        Icons.chevron_right_rounded,
+                        color: colors.onTertiaryContainer,
                       ),
                     ],
                   ),

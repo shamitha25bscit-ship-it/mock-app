@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:introva/app.dart';
 import 'package:introva/screens/daily_tips_screen.dart';
+import 'package:introva/screens/intro_library_screen.dart';
 import 'package:introva/screens/practice_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/introva_service.dart';
@@ -267,5 +268,30 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Professional Speaking Guidance'), 250);
     expect(find.text('Professional Speaking Guidance'), findsOneWidget);
+  });
+
+  testWidgets('IntroLibraryScreen shows all 5 groups and filters samples',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: IntroLibraryScreen()),
+    );
+
+    expect(find.text('Sample Intro Library'), findsOneWidget);
+    expect(
+      IntroLibraryScreen.groups,
+      containsAll([
+        'Students',
+        'Teachers',
+        'Employees',
+        'Business Professionals',
+        'Job Seekers',
+      ]),
+    );
+    expect(find.text('Classroom Self Introduction'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Teachers');
+    await tester.pump();
+    expect(find.text('First Day of Class Intro'), findsOneWidget);
+    expect(find.text('Classroom Self Introduction'), findsNothing);
   });
 }
