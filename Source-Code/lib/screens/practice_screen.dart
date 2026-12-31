@@ -181,6 +181,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
   Future<void> _deleteDraft(SelfIntroDraft draft) async {
     final updated = _drafts.where((d) => d.id != draft.id).toList();
     await widget.storage.saveDrafts(updated);
+    await widget.storage.deleteDraft(draft.id);
     if (!mounted) return;
 
     setState(() {

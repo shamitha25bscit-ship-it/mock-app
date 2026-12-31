@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'firestore_service.dart';
+
 class BookmarkService extends ChangeNotifier {
   BookmarkService._();
 
@@ -36,6 +38,7 @@ class BookmarkService extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_storageKey, _bookmarks.toList());
+    await FirestoreService.instance.saveBookmarkedTopics(_bookmarks);
   }
 
   @visibleForTesting

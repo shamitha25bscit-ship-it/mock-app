@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/quiz_question.dart';
+import '../service/firestore_service.dart';
 import '../service/quiz_service.dart';
 
 class QuizScreen extends StatefulWidget {
@@ -52,6 +53,11 @@ class _QuizScreenState extends State<QuizScreen> {
   void _nextQuestion() {
     if (_currentIndex + 1 >= _questions.length) {
       setState(() => _finished = true);
+      FirestoreService.instance.saveQuizResult(
+        category: _selectedCategory,
+        score: _score,
+        total: _questions.length,
+      );
     } else {
       setState(() {
         _currentIndex++;

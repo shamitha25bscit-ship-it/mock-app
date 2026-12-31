@@ -14,6 +14,7 @@ import 'package:introva/screens/progress_dashboard_screen.dart';
 import 'package:introva/screens/quiz_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/bookmark_service.dart';
+import 'package:introva/service/firestore_service.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/service/quiz_service.dart';
 import 'package:introva/service/voice_recorder_service.dart';
@@ -448,5 +449,31 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Self Introduction'), 150);
     expect(find.text('Self Introduction'), findsOneWidget);
+  });
+
+  test('FirestoreService sanitizes email IDs and no-ops safely when unconfigured',
+      () async {
+    expect(
+      FirestoreService.userIdFromEmail('Shamitha.Rao@Introva.app'),
+      'shamitha_rao_introva_app',
+    );
+    expect(FirestoreService.userIdFromEmail('   '), 'local_learner');
+
+    FirestoreService.instance.configureForTest(enabled: false);
+    await FirestoreService.instance.saveUserProfile(
+      name: 'Shamitha',
+      email: 'shamitha@introva.app',
+    );
+    await FirestoreService.instance.saveBookmarkedTopics({'Self Introduction'});
+    await FirestoreService.instance.saveLearningProgress(
+      completedTopics: {'Self Introduction'},
+      completedActivities: {'Write your personal self introduction'},
+    );
+    await FirestoreService.instance.saveQuizResult(
+      category: 'Interview',
+      score: 3,
+      total: 3,
+    );
+    expect(await FirestoreService.instance.loadBookmarkedTopics(), isNull);
   });
 }

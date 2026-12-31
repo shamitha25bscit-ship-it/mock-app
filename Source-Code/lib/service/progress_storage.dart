@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'firestore_service.dart';
+
 class ProgressSnapshot {
   const ProgressSnapshot({
     required this.completedTopics,
@@ -58,5 +60,9 @@ class ProgressStorage {
   Future<void> save(ProgressSnapshot snapshot) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_storageKey, jsonEncode(snapshot.toJson()));
+    await FirestoreService.instance.saveLearningProgress(
+      completedTopics: snapshot.completedTopics,
+      completedActivities: snapshot.completedActivities,
+    );
   }
 }

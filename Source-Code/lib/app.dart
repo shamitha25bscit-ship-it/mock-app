@@ -7,6 +7,7 @@ import 'screens/practice_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/splash_screen.dart';
+import 'service/firestore_service.dart';
 import 'theme/app_theme.dart';
 
 enum _AppStage { splash, login, register, home }
@@ -93,6 +94,10 @@ class _IntrovaAppState extends State<IntrovaApp> {
           onLoginSuccess: (email) => setState(() {
             _userEmail = email;
             _userName = _nameFromEmail(email);
+            FirestoreService.instance.setActiveUser(
+              name: _userName,
+              email: _userEmail,
+            );
             _selectedIndex = 0;
             _stage = _AppStage.home;
           }),
@@ -103,6 +108,10 @@ class _IntrovaAppState extends State<IntrovaApp> {
           onRegisterSuccess: (name, email) => setState(() {
             _userName = name;
             _userEmail = email;
+            FirestoreService.instance.setActiveUser(
+              name: _userName,
+              email: _userEmail,
+            );
             _selectedIndex = 0;
             _stage = _AppStage.home;
           }),
