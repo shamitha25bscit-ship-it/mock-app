@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:introva/app.dart';
+import 'package:introva/screens/topics_guide_screen.dart';
 import 'package:introva/service/introva_service.dart';
 import 'package:introva/widgets/introva_logo.dart';
 
@@ -103,5 +104,18 @@ void main() {
 
     await tester.scrollUntilVisible(find.text('Useful Confidence Tips'), 200);
     expect(find.text('Useful Confidence Tips'), findsOneWidget);
+  });
+
+  testWidgets('TopicsGuideScreen displays simple meaning, sample intro, and example',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: TopicsGuideScreen()),
+    );
+
+    expect(find.text('Important Topics'), findsOneWidget);
+    expect(find.text('Self Introduction'), findsOneWidget);
+    expect(find.text('Simple Meaning'), findsWidgets);
+    expect(find.text('Sample Intro'), findsWidgets);
+    expect(find.text('Practical Example'), findsWidgets);
   });
 }

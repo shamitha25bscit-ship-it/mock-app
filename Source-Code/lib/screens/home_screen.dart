@@ -5,6 +5,7 @@ import '../service/introva_service.dart';
 import '../widgets/introva_card.dart';
 import '../widgets/section_header.dart';
 import 'interview_guide_screen.dart';
+import 'topics_guide_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -52,6 +53,14 @@ class _HomeScreenState extends State<HomeScreen> {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => const InterviewGuideScreen(),
+        ),
+      );
+      return;
+    }
+    if (item.id == 'college_gd_topics') {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => const TopicsGuideScreen(),
         ),
       );
       return;
