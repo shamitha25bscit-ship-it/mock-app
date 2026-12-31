@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d16d823] - 2026-12-31 11:52:41 IST
+
+- **Progression**: `1ba5f58` --> `a565a7a` --> `d16d823`
+- **Old Commit Hash**: `1ba5f58` (changelog commit: `a565a7a`)
+- **New Commit Hash**: `d16d823`
+- **Timestamp (IST)**: `2026-12-31 11:52:41 IST`
+- **Commit Message**: `feat(quiz): add multiple choice quiz across all 6 categories with scoring and explanations`
+
+### Progression Summary
+Created QuizQuestion model in lib/models/quiz_question.dart and QuizService in lib/service/quiz_service.dart with 18 multiple choice questions across all 6 categories (Students, Freshers, Professional, Interview, College Activities, and Daily Communication).
+Created interactive QuizScreen in lib/screens/quiz_screen.dart with category filter chips, live progress bar, instant answer feedback, explanations, score tracking, and retry screen.
+Linked Multiple Choice Quiz from HomeScreen and ProfileScreen.
+Added unit and widget tests for all categories and scoring; flutter analyze passed and all 11 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (1,621 bytes, updated 2026-12-30 22:21:49) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [1ba5f58] - 2026-12-31 11:49:43 IST
 
 - **Progression**: `45a52fd` --> `967289d` --> `1ba5f58`
