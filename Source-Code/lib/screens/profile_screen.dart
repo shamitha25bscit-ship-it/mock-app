@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/achievement_badge.dart';
+import '../service/auth_service.dart';
 import '../service/bookmark_service.dart';
 import '../service/progress_storage.dart';
 import '../widgets/section_header.dart';
@@ -14,11 +15,13 @@ class ProfileScreen extends StatefulWidget {
     this.userName = 'Introva Learner',
     this.userEmail = 'learner@introva.app',
     this.progressStorage = const ProgressStorage(),
+    this.onLogout,
   });
 
   final String userName;
   final String userEmail;
   final ProgressStorage progressStorage;
+  final VoidCallback? onLogout;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -308,6 +311,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: const Icon(Icons.quiz_outlined),
                 label: const Text('Confidence Quiz'),
               ),
+              if (widget.onLogout != null) ...[
+                const SizedBox(height: 10),
+                TextButton.icon(
+                  onPressed: () async {
+                    await AuthService.instance.signOut();
+                    if (!mounted) return;
+                    widget.onLogout?.call();
+                  },
+                  icon: Icon(Icons.logout_rounded, color: colors.error),
+                  label: Text(
+                    'Log Out',
+                    style: TextStyle(color: colors.error),
+                  ),
+                ),
+              ],
             ],
           );
         },

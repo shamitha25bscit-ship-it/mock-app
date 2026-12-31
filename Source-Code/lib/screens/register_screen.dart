@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../service/auth_service.dart';
 import '../widgets/introva_logo.dart';
 
 class RegisterScreen extends StatefulWidget {
@@ -35,20 +36,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _handleCreateAccount() {
+  Future<void> _handleCreateAccount() async {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isSubmitting = true);
     FocusScope.of(context).unfocus();
 
-    Future<void>.delayed(const Duration(milliseconds: 350), () {
-      if (!mounted) return;
-      setState(() => _isSubmitting = false);
+    final result = await AuthService.instance.register(
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+    if (!mounted) return;
+    setState(() => _isSubmitting = false);
+
+    if (result.success) {
       widget.onRegisterSuccess(
-        _nameController.text.trim(),
-        _emailController.text.trim(),
+        result.displayName ?? _nameController.text.trim(),
+        result.email ?? _emailController.text.trim(),
       );
-    });
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result.errorMessage ?? 'Registration failed'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   InputDecoration _fieldDecoration({

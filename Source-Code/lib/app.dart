@@ -49,6 +49,10 @@ class _IntrovaAppState extends State<IntrovaApp> {
       ProfileScreen(
         userName: _userName,
         userEmail: _userEmail,
+        onLogout: () => setState(() {
+          _selectedIndex = 0;
+          _stage = _AppStage.login;
+        }),
       ),
     ];
 

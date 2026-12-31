@@ -13,6 +13,7 @@ import 'package:introva/screens/profile_screen.dart';
 import 'package:introva/screens/progress_dashboard_screen.dart';
 import 'package:introva/screens/quiz_screen.dart';
 import 'package:introva/screens/topics_guide_screen.dart';
+import 'package:introva/service/auth_service.dart';
 import 'package:introva/service/bookmark_service.dart';
 import 'package:introva/service/firestore_service.dart';
 import 'package:introva/service/introva_service.dart';
@@ -475,5 +476,34 @@ void main() {
       total: 3,
     );
     expect(await FirestoreService.instance.loadBookmarkedTopics(), isNull);
+  });
+
+  test('AuthService handles register, login, reset, and logout cleanly offline',
+      () async {
+    AuthService.instance.configureForTest(enabled: false);
+
+    final reg = await AuthService.instance.register(
+      name: 'Shamitha',
+      email: 'shamitha@introva.app',
+      password: 'password123',
+    );
+    expect(reg.success, isTrue);
+    expect(reg.displayName, 'Shamitha');
+    expect(reg.usedOfflineFallback, isTrue);
+
+    final login = await AuthService.instance.signIn(
+      email: 'shamitha@introva.app',
+      password: 'password123',
+    );
+    expect(login.success, isTrue);
+
+    final emptyReset = await AuthService.instance.sendPasswordReset('  ');
+    expect(emptyReset.success, isFalse);
+
+    final validReset =
+        await AuthService.instance.sendPasswordReset('shamitha@introva.app');
+    expect(validReset.success, isTrue);
+
+    await AuthService.instance.signOut();
   });
 }

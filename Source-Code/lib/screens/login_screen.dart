@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../service/auth_service.dart';
 import '../widgets/introva_logo.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -30,17 +31,29 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  void _handleLogin() {
+  Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isSubmitting = true);
     FocusScope.of(context).unfocus();
 
-    Future<void>.delayed(const Duration(milliseconds: 350), () {
-      if (!mounted) return;
-      setState(() => _isSubmitting = false);
-      widget.onLoginSuccess(_emailController.text.trim());
-    });
+    final result = await AuthService.instance.signIn(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
+    if (!mounted) return;
+    setState(() => _isSubmitting = false);
+
+    if (result.success) {
+      widget.onLoginSuccess(result.email ?? _emailController.text.trim());
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(result.errorMessage ?? 'Login failed'),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   void _handleGoogleSignIn() {
@@ -92,15 +105,18 @@ class _LoginScreenState extends State<LoginScreen> {
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () {
+            onPressed: () async {
               final email = resetController.text.trim();
               Navigator.of(dialogContext).pop();
+              final result = await AuthService.instance.sendPasswordReset(email);
+              if (!mounted) return;
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
-                    email.isEmpty
-                        ? 'Please enter an email address to reset your password.'
-                        : 'Password reset link sent to $email',
+                    result.success
+                        ? 'Password reset link sent to $email'
+                        : (result.errorMessage ??
+                            'Could not send password reset link'),
                   ),
                   behavior: SnackBarBehavior.floating,
                 ),
