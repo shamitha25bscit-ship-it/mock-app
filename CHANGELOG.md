@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1a34837] - 2026-12-31 11:57:53 IST
+
+- **Progression**: `484c628` --> `795ccb7` --> `1a34837`
+- **Old Commit Hash**: `484c628` (changelog commit: `795ccb7`)
+- **New Commit Hash**: `1a34837`
+- **Timestamp (IST)**: `2026-12-31 11:57:53 IST`
+- **Commit Message**: `feat(profile): display user name, email, avatar, completed topics, saved topics, and learning stats`
+
+### Progression Summary
+Updated LoginScreen, RegisterScreen, and IntrovaApp to pass the signed-in user's name and email into ProfileScreen.
+Redesigned ProfileScreen with a gradient header displaying the user's profile picture avatar (initials), full name, email, and unlocked badge count.
+Added live Learning Statistics tiles (Progress %, Completed, Saved, Activities) plus Completed Topics and Saved Topics chip lists synced with ProgressStorage and BookmarkService.
+Added a ProfileScreen widget test in widget_test.dart; flutter analyze passed and all 13 tests passed.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-30__22-05-19.log (1,990 bytes, updated 2026-12-30 22:27:40) is the active newest session log.
+An earlier session log, 2026-12-30__21-00-00.log (5,812 bytes), is also present in the logs directory.
+Both log files remain untracked and excluded from the commit.
+Raw keylogger log contents were not printed in this entry; only file presence, size, and timestamps were checked.
+
+---
+
 ## [484c628] - 2026-12-31 11:55:57 IST
 
 - **Progression**: `d16d823` --> `c80cabd` --> `484c628`
