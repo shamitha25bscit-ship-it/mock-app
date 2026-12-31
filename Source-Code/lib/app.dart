@@ -21,7 +21,10 @@ class _IntrovaAppState extends State<IntrovaApp> {
   @override
   Widget build(BuildContext context) {
     final destinations = <Widget>[
-      HomeScreen(onExplore: () => setState(() => _selectedIndex = 1)),
+      HomeScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+        onProfile: () => setState(() => _selectedIndex = 2),
+      ),
       const ExploreScreen(),
       const ProfileScreen(),
     ];
