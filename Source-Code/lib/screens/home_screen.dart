@@ -23,13 +23,12 @@ class _HomeScreenState extends State<HomeScreen> {
   static const _service = IntrovaService();
 
   final TextEditingController _searchController = TextEditingController();
-  late final List<IntrovaItem> _allItems;
   String _query = '';
+  String _selectedCategory = 'All';
 
   @override
   void initState() {
     super.initState();
-    _allItems = _service.getHighlights();
     _searchController.addListener(() {
       final next = _searchController.text.trim();
       if (next != _query) {
@@ -44,13 +43,96 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  List<IntrovaItem> get _filteredItems {
-    if (_query.isEmpty) return _allItems;
-    final lower = _query.toLowerCase();
-    return _allItems.where((item) {
-      return item.title.toLowerCase().contains(lower) ||
-          item.subtitle.toLowerCase().contains(lower);
-    }).toList();
+  List<IntrovaItem> get _filteredItems =>
+      _service.search(_query, category: _selectedCategory);
+
+  void _showItemDetails(IntrovaItem item) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: colors.primaryContainer,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(
+                      item.icon,
+                      color: colors.onPrimaryContainer,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          item.title,
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          item.category,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: colors.primary,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                item.subtitle,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+              if (item.sampleText != null) ...[
+                const SizedBox(height: 16),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerHigh,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Text(
+                    item.sampleText!,
+                    style: theme.textTheme.bodyLarge?.copyWith(height: 1.45),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => Navigator.of(sheetContext).pop(),
+                  child: const Text('Got it'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -58,6 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final items = _filteredItems;
+    final isFiltering = _query.isNotEmpty || _selectedCategory != 'All';
 
     return SafeArea(
       child: ListView(
@@ -112,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
             controller: _searchController,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
-              hintText: 'Search modules, tips, or features...',
+              hintText: 'Search self intro, students, topics, interview...',
               prefixIcon: Icon(
                 Icons.search_rounded,
                 color: colors.onSurfaceVariant,
@@ -142,65 +225,88 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 22),
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [colors.primary, colors.tertiary],
-              ),
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: colors.primary.withValues(alpha: 0.2),
-                  blurRadius: 18,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'INTRODUCE YOUR CONFIDENCE',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                    letterSpacing: 1.1,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Your workspace is organized and ready to grow',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                    height: 1.25,
-                  ),
-                ),
-                const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: widget.onExplore,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: colors.primary,
-                  ),
-                  icon: const Icon(Icons.explore_rounded),
-                  label: const Text('Explore now'),
-                ),
-              ],
+          const SizedBox(height: 12),
+          SizedBox(
+            height: 40,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: IntrovaService.categories.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, index) {
+                final category = IntrovaService.categories[index];
+                final selected = _selectedCategory == category;
+                return ChoiceChip(
+                  label: Text(category),
+                  selected: selected,
+                  onSelected: (_) =>
+                      setState(() => _selectedCategory = category),
+                );
+              },
             ),
           ),
-          const SizedBox(height: 26),
+          const SizedBox(height: 20),
+          if (!isFiltering) ...[
+            Container(
+              padding: const EdgeInsets.all(22),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [colors.primary, colors.tertiary],
+                ),
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: [
+                  BoxShadow(
+                    color: colors.primary.withValues(alpha: 0.2),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'INTRODUCE YOUR CONFIDENCE',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                      letterSpacing: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Practice self intros, student intros, topics, and interviews',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w800,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  FilledButton.icon(
+                    onPressed: widget.onExplore,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: colors.primary,
+                    ),
+                    icon: const Icon(Icons.explore_rounded),
+                    label: const Text('Explore now'),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
           SectionHeader(
-            title: _query.isEmpty ? 'Quick Access' : 'Search Results',
-            subtitle: _query.isEmpty
-                ? 'Explore your core Introva modules'
-                : '${items.length} ${items.length == 1 ? 'result' : 'results'} for "$_query"',
+            title: isFiltering ? 'Search Results' : 'Quick Access',
+            subtitle: isFiltering
+                ? '${items.length} ${items.length == 1 ? 'result' : 'results'}'
+                    '${_query.isNotEmpty ? ' for "$_query"' : ''}'
+                    '${_selectedCategory != 'All' ? ' in $_selectedCategory' : ''}'
+                : 'Self intro, students intro, topics, and interview guides',
           ),
           const SizedBox(height: 12),
           if (items.isEmpty)
@@ -219,17 +325,28 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'No matching items found',
+                    'No matching guides found',
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () {
+                      _searchController.clear();
+                      setState(() => _selectedCategory = 'All');
+                    },
+                    child: const Text('Reset search'),
                   ),
                 ],
               ),
             )
           else
             for (final item in items) ...[
-              IntrovaCard(item: item, onTap: widget.onExplore),
+              IntrovaCard(
+                item: item,
+                onTap: () => _showItemDetails(item),
+              ),
               const SizedBox(height: 10),
             ],
         ],

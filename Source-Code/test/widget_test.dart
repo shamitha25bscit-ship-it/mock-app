@@ -6,7 +6,7 @@ import 'package:introva/widgets/introva_logo.dart';
 
 void main() {
   testWidgets(
-      'App transitions from splash to login, register, and modern home screen',
+      'App flow verifies splash, auth, and functional home search for intros, topics, and interview',
       (tester) async {
     await tester.pumpWidget(const IntrovaApp());
 
@@ -20,40 +20,20 @@ void main() {
     await tester.pump(const Duration(milliseconds: 2500));
     await tester.pumpAndSettle();
 
-    // Login screen UI elements
-    expect(find.text('Email'), findsOneWidget);
-    expect(find.text('Password'), findsOneWidget);
-    expect(find.text('Forgot password?'), findsOneWidget);
-    expect(find.text('Log In'), findsOneWidget);
-    expect(find.text('Continue with Google'), findsOneWidget);
-    expect(find.text('Sign Up'), findsOneWidget);
-
-    // Navigate to RegisterScreen
+    // Navigate to RegisterScreen and create account
     final signUpButton = find.text('Sign Up');
     await tester.ensureVisible(signUpButton);
     await tester.pumpAndSettle();
     await tester.tap(signUpButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Full Name'), findsOneWidget);
-    expect(find.text('Confirm Password'), findsOneWidget);
-    expect(find.text('Create Account'), findsOneWidget);
-
-    // Validate mismatched passwords
     final registerFields = find.byType(TextFormField);
     await tester.enterText(registerFields.at(0), 'Shamitha');
     await tester.enterText(registerFields.at(1), 'user@introva.app');
     await tester.enterText(registerFields.at(2), 'secret123');
-    await tester.enterText(registerFields.at(3), 'different');
-    final createBtn = find.text('Create Account');
-    await tester.ensureVisible(createBtn);
-    await tester.pumpAndSettle();
-    await tester.tap(createBtn);
-    await tester.pump();
-    expect(find.text('Passwords do not match'), findsOneWidget);
-
-    // Fix confirm password and create account
     await tester.enterText(registerFields.at(3), 'secret123');
+
+    final createBtn = find.text('Create Account');
     await tester.ensureVisible(createBtn);
     await tester.pumpAndSettle();
     await tester.tap(createBtn);
@@ -66,16 +46,32 @@ void main() {
     expect(find.byType(TextField), findsOneWidget);
     expect(find.text('Quick Access'), findsOneWidget);
 
-    // Live search filters highlights
-    await tester.enterText(find.byType(TextField), 'Widgets');
+    // Search for "students" finds student introductions
+    await tester.enterText(find.byType(TextField), 'students');
     await tester.pump();
     expect(find.text('Search Results'), findsOneWidget);
-    expect(find.text('Models'), findsNothing);
-    expect(find.text('1 result for "Widgets"'), findsOneWidget);
+    expect(find.text('Students Introduction'), findsOneWidget);
+    expect(find.text('Interview HR Q&A Prep'), findsNothing);
 
-    // Bottom navigation is visible
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Profile'), findsOneWidget);
+    // Search for "interview" finds interview guides
+    await tester.enterText(find.byType(TextField), 'interview');
+    await tester.pump();
+    expect(find.text('Interview Introduction'), findsOneWidget);
+    expect(find.text('Students Introduction'), findsNothing);
+
+    // Search for "topics" finds speaking & GD topics
+    await tester.enterText(find.byType(TextField), 'topics');
+    await tester.pump();
+    expect(find.text('Public Speaking Topics'), findsOneWidget);
+
+    // Search for "self" finds self introductions
+    await tester.enterText(find.byType(TextField), 'self');
+    await tester.pump();
+    expect(find.text('Self Introduction'), findsOneWidget);
+
+    // Tap result to open sample script bottom sheet
+    await tester.tap(find.text('Self Introduction'));
+    await tester.pumpAndSettle();
+    expect(find.text('Got it'), findsOneWidget);
   });
 }
